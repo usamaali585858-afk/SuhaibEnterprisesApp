@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sohain Enterprises | Construction Material Calculators</title>
+<style>
+:root{--navy:#10243a;--navy2:#173b50;--gold:#1f9d70;--gold2:#d8f3e7;--cream:#f3f7f6;--ink:#172b32;--muted:#647780;--line:#d8e7e2;--blue:#1f6b59}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}.shell{max-width:1040px;margin:0 auto;padding:0 0 36px}
+.brand{background:linear-gradient(115deg,#10243a 0%,#17465a 58%,#17634f 100%);padding:17px 18px;display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:4px solid #20a477;box-shadow:0 6px 18px #10243a22}.brand-left .name{color:#f2fffa;font-size:clamp(21px,3.7vw,28px);font-weight:850;letter-spacing:.04em}.brand-left .tag{color:#d8eee8;font-size:12px;margin-top:7px;max-width:620px}.brand-right{color:#d8f3e7;font-size:11px;text-align:right;line-height:1.8}.brand-right a{color:inherit;text-decoration:none}
+.actionbar{display:flex;gap:9px;flex-wrap:wrap;padding:12px 16px;background:#f8fcfa;border-bottom:1px solid var(--line)}.actionbar button{border:1px solid #a9d5c5;background:#f1faf6;color:#155b49;border-radius:999px;padding:9px 14px;font-weight:750;font-size:12px;cursor:pointer}.actionbar button.primary{background:#10243a;color:#e6fff4;border-color:var(--navy)}
+.tabbar{display:flex;background:#173b50;overflow-x:auto;scrollbar-width:thin}.tabbtn{flex:1;min-width:115px;padding:11px 8px;text-align:center;color:#d9eee8;font-size:12px;font-weight:750;cursor:pointer;border:0;border-bottom:3px solid transparent;background:transparent;white-space:nowrap}.tabbtn:hover{background:#273b58}.tabbtn.active{color:#ffffff;border-bottom-color:#25b783;background:#10243a}
+.panel{display:none;padding:14px 15px;background:#fff}.panel.active{display:block}.sec-title{font-size:12px;font-weight:850;color:#5b6471;letter-spacing:.11em;text-transform:uppercase;margin:18px 0 12px;padding-bottom:8px;border-bottom:2px solid #28a879}.sec-title:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.grid3,.grid4{grid-template-columns:1fr 1fr}}@media(max-width:420px){.grid2,.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.brand{align-items:flex-start;flex-direction:row;padding:13px 12px;gap:8px}.brand-left .name{font-size:19px;line-height:1.2}.brand-left .tag{font-size:10px;line-height:1.35}.brand-right{text-align:right;font-size:9px;line-height:1.55;overflow-wrap:anywhere}.panel{padding:11px 10px}.ibox{padding:8px 9px}.ibox label{font-size:10px}.ibox input,.ibox select{font-size:14px}.rcard{padding:9px 9px}.rcard .rl{font-size:10px}.rcard .rv{font-size:18px}.sec-title{margin:12px 0 8px}.tabbtn{min-width:100px;padding:10px 7px;font-size:11px}.actionbar{padding:8px 10px;gap:6px}.actionbar button{padding:7px 9px;font-size:10px}}
+.ibox{background:#f2f8f6;border:1.5px solid #9bcdbb;border-radius:10px;padding:9px 10px;min-width:0}.ibox label{display:block;font-size:11px;color:#656b75;margin-bottom:5px;font-weight:800}.ibox input,.ibox select{width:100%;border:none;background:transparent;font-size:16px;font-weight:800;color:#174b43;outline:none;min-width:0}.ibox select{cursor:pointer}
+.rcard{border-radius:12px;padding:13px 14px;box-shadow:0 3px 10px #1720330a}.rcard .rl{font-size:11px;font-weight:850;margin-bottom:4px}.rcard .rv{font-size:22px;font-weight:900}.rcard .ru{font-size:11px;margin-left:3px}.rcard .rsub{font-size:11px;margin-top:4px}.c-amber{background:#fff4df;border:1px solid #e7c37d}.c-amber .rl,.c-amber .rsub{color:#805514}.c-amber .rv{color:#9c6410}.c-blue{background:#edf4fb;border:1px solid #a9c6e1}.c-blue .rl,.c-blue .rsub{color:#315d86}.c-blue .rv{color:#173f66}.c-green{background:#edf5e7;border:1px solid #b4cf9b}.c-green .rl,.c-green .rsub{color:#496c2d}.c-green .rv{color:#31551a}.c-coral{background:#fff0e9;border:1px solid #e7b39e}.c-coral .rl,.c-coral .rsub{color:#8b4a32}.c-coral .rv{color:#b94e2d}.c-gray{background:#f1f2f4;border:1px solid #d1d5db}.c-gray .rl,.c-gray .rsub{color:#5b6471}.c-gray .rv{color:#343b46}
+.tot{background:linear-gradient(120deg,#10243a,#17634f);border:1px solid #27a77b;border-radius:13px;padding:15px 16px;margin-top:14px}.tot .tg{display:grid;gap:12px}.tot .tl{font-size:11px;color:#d8f3e7;margin-bottom:4px}.tot .tv{font-size:20px;font-weight:900;color:#e6fff4}.tot .tu{font-size:11px;color:#e0e7ef;margin-left:3px}
+.div{height:1px;background:var(--line);margin:18px 0}.steps{margin-top:6px}.sr{display:flex;gap:10px;margin-bottom:9px;align-items:flex-start}.sn{min-width:23px;height:23px;border-radius:50%;background:#10243a;color:#e6fff4;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}.st{font-size:12px;color:#5b6471;line-height:1.65}.sv{font-weight:850;color:#222b38}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;min-width:620px}th{background:#10243a;color:#e6fff4;font-weight:850;padding:9px 6px;text-align:center}td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center}tr:nth-child(even) td{background:#f3f8f6}table input{width:100%;min-width:45px;border:1px solid #a9d5c5;border-radius:6px;padding:6px;font-size:12px;font-weight:750;color:#174b43;background:#fff;outline:none}.table-wrap{overflow-x:auto}.wt-cell{font-weight:850;color:#174b43}.delbtn{cursor:pointer;color:#a32d2d;font-size:18px;font-weight:bold}.addbtn{margin-top:10px;background:#fffaf0;border:1.5px dashed #c7ad70;border-radius:9px;padding:11px;text-align:center;font-size:12px;color:#6b5123;cursor:pointer;font-weight:800}.trade{background:#f3f8f6;border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin-bottom:10px}.trade-head{font-size:13px;font-weight:850;color:#2c3441;margin-bottom:8px;display:flex;align-items:center}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:8px}.trade-row{font-size:12px;color:#626b78;margin-top:4px}.trade-row strong{color:#202633}.footer{background:var(--navy);padding:18px 20px;text-align:center;color:var(--gold2);font-size:11px;border-top:4px solid var(--gold);line-height:1.9}.footer a{color:inherit;text-decoration:none}.note-box{background:#eff9f4;border:1px solid #b8dfce;border-radius:9px;padding:11px 14px;font-size:11px;color:#665b42;margin-top:10px}.note-box.warn{background:#fff0e9;color:#791f1f;border-color:#e7b39e}
+@media print{body{background:#fff}.actionbar,.tabbar,.addbtn,.delbtn{display:none!important}.panel{display:block!important;page-break-inside:avoid}.shell{max-width:none}.brand,.footer,.tot{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="brand">
+    <div class="brand-left">
+      <div class="name">SUHAIB ENTERPRISES</div>
+      <div class="tag">Civil Works, Erections &amp; Fabrications of all kind of Pre-Engineered Steel Buildings</div>
+    </div>
+    <div class="brand-right">
+      House # 39 B-1, Johar Town<br>
+      Lahore, Punjab, Pakistan<br>
+      <a href="tel:03006797470">0300 6797470</a><br>
+      <a href="mailto:sabirengineer71@gmail.com">sabirengineer71@gmail.com</a>
+    </div>
+  </div>
+
+  <div class="actionbar">
+    <button class="primary" onclick="window.print()">⬇ Save / Print PDF</button>
+    <button onclick="shareCalculator()">↗ Share calculator</button>
+    <button onclick="resetCalculator()">↺ Reset values</button>
+  </div>
+
+  <div class="tabbar">
+    <div class="tabbtn active" data-tab="brick">🧱 Brickwork</div>
+    <div class="tabbtn" data-tab="concrete">🏗️ Concrete</div>
+    <div class="tabbtn" data-tab="plaster">🏠 Plaster</div>
+    <div class="tabbtn" data-tab="steel">🔩 Steel BBS</div>
+    <div class="tabbtn" data-tab="summary">Σ Summary</div>
+  </div>
+
+  <!-- ═══════════════ BRICKWORK PANEL ═══════════════ -->
+  <div class="panel active" id="panel-brick">
+    <div class="sec-title">Inputs</div>
+    <div class="grid3">
+      <div class="ibox"><label>Brickwork volume</label><input type="number" id="bvol" value="100" min="1" oninput="bc()"></div>
+      <div class="ibox"><label>Unit</label><select id="bunit" onchange="bc()"><option value="1">CFT</option><option value="35.3147">Cubic metres</option></select></div>
+      <div class="ibox"><label>Mortar ratio (C:S)</label><select id="brat" onchange="bc()"><option value="6">1:6 standard</option><option value="4">1:4 rich</option><option value="3">1:3 very rich</option><option value="8">1:8 lean</option></select></div>
+    </div>
+    <div class="grid3" style="margin-top:10px">
+      <div class="ibox"><label>Brick L (in, with mortar)</label><input type="number" id="bL" value="9" step="0.125" oninput="bc()"></div>
+      <div class="ibox"><label>Brick W (in)</label><input type="number" id="bW" value="4.5" step="0.125" oninput="bc()"></div>
+      <div class="ibox"><label>Brick H (in)</label><input type="number" id="bH" value="3" step="0.125" oninput="bc()"></div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="ibox"><label>Dry mortar factor</label><input type="number" id="bmf" value="1.30" step="0.01" oninput="bc()"></div>
+      <div class="ibox"><label>Wastage (%)</label><input type="number" id="bwst" value="5" min="0" oninput="bc()"></div>
+    </div>
+
+    <div class="div"></div>
+    <div class="sec-title">Results</div>
+    <div class="grid4">
+      <div class="rcard c-coral"><div class="rl">Bricks required</div><div><span class="rv" id="br-bk">1,422</span><span class="ru">nos</span></div><div class="rsub" id="br-bkw">+5% = 1,493</div></div>
+      <div class="rcard c-amber"><div class="rl">Cement bags</div><div><span class="rv" id="br-cb">3.9</span><span class="ru">bags</span></div><div class="rsub" id="br-cv">= 4.8 cft</div></div>
+      <div class="rcard c-blue"><div class="rl">Sand</div><div><span class="rv" id="br-sd">28.8</span><span class="ru">cft</span></div><div class="rsub" id="br-sdw">+5% = 30.3 cft</div></div>
+      <div class="rcard c-gray"><div class="rl">Dry mortar vol</div><div><span class="rv" id="br-dm">24.1</span><span class="ru">cft</span></div><div class="rsub" id="br-wm">wet = 18.5 cft</div></div>
+    </div>
+
+    <div class="tot">
+      <div class="tg grid3">
+        <div><div class="tl">Bricks + wastage</div><div><span class="tv" id="t-bk">1,493</span><span class="tu">nos</span></div></div>
+        <div><div class="tl">Cement + wastage</div><div><span class="tv" id="t-cb">4.1</span><span class="tu">bags</span></div></div>
+        <div><div class="tl">Sand + wastage</div><div><span class="tv" id="t-sd">30.3</span><span class="tu">cft</span></div></div>
+      </div>
+    </div>
+
+    <div class="div"></div>
+    <div class="sec-title">Step-by-step</div>
+    <div class="steps" id="bsteps"></div>
+  </div>
+
+  <!-- ═══════════════ CONCRETE PANEL ═══════════════ -->
+  <div class="panel" id="panel-concrete">
+    <div class="sec-title">Inputs</div>
+    <div class="grid3">
+      <div class="ibox"><label>Concrete volume (wet)</label><input type="number" id="cv" value="100" min="1" oninput="cc()"></div>
+      <div class="ibox"><label>Unit</label><select id="cu" onchange="cc()"><option value="1">CFT</option><option value="35.3147">Cubic metres</option></select></div>
+      <div class="ibox"><label>Mix ratio (C:S:A)</label><select id="cm" onchange="cc()">
+        <option value="1,2,4">1:2:4 — M15</option>
+        <option value="1,1.5,3">1:1.5:3 — M20</option>
+        <option value="1,3,6">1:3:6 — M10</option>
+        <option value="1,4,8">1:4:8 — PCC</option>
+      </select></div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="ibox"><label>Dry volume factor</label><input type="number" id="cdf" value="1.54" step="0.01" oninput="cc()"></div>
+      <div class="ibox"><label>Wastage (%)</label><input type="number" id="cwst" value="5" min="0" oninput="cc()"></div>
+    </div>
+
+    <div class="div"></div>
+    <div class="sec-title">Results</div>
+    <div class="grid4">
+      <div class="rcard c-gray"><div class="rl">Cement bags</div><div><span class="rv" id="cr-cb">24.6</span><span class="ru">bags</span></div><div class="rsub" id="cr-cv">= 30.8 cft</div></div>
+      <div class="rcard c-amber"><div class="rl">Sand</div><div><span class="rv" id="cr-sd">61.6</span><span class="ru">cft</span></div><div class="rsub" id="cr-sdw">+5% = 64.7</div></div>
+      <div class="rcard c-green"><div class="rl">Crush</div><div><span class="rv" id="cr-cr">123.2</span><span class="ru">cft</span></div><div class="rsub" id="cr-crw">+5% = 129.4</div></div>
+      <div class="rcard c-blue"><div class="rl">Water</div><div><span class="rv" id="cr-wt">615</span><span class="ru">L</span></div><div class="rsub">W/C = 0.5</div></div>
+    </div>
+
+    <div class="div"></div>
+    <div class="sec-title">Material proportions</div>
+    <div id="cbars"></div>
+
+    <div class="tot">
+      <div class="tg grid4">
+        <div><div class="tl">Wet volume</div><div><span class="tv" id="ct-wet">100</span><span class="tu">cft</span></div></div>
+        <div><div class="tl">Dry volume</div><div><span class="tv" id="ct-dry">154</span><span class="tu">cft</span></div></div>
+        <div><div class="tl">Cement+waste</div><div><span class="tv" id="ct-cb">25.8</span><span class="tu">bags</span></div></div>
+        <div><div class="tl">Crush+waste</div><div><span class="tv" id="ct-cr">129.4</span><span class="tu">cft</span></div></div>
+      </div>
+    </div>
+
+    <div class="div"></div>
+    <div class="sec-title">Step-by-step</div>
+    <div class="steps" id="csteps"></div>
+  </div>
+
+  <!-- ═══════════════ PLASTER PANEL ═══════════════ -->
+  <div class="panel" id="panel-plaster">
+    <div class="sec-title">Inputs</div>
+    <div class="grid3">
+      <div class="ibox"><label>Plaster area</label><input type="number" id="pa" value="500" min="1" oninput="pc()"></div>
+      <div class="ibox"><label>Unit</label><select id="pu" onchange="pc()"><option value="1">Sqft</option><option value="10.7639">Sqm</option></select></div>
+      <div class="ibox"><label>Mix ratio (C:S)</label><select id="pr" onchange="pc()">
+        <option value="3">1:3 rich (external)</option>
+        <option value="4">1:4 standard</option>
+        <option value="6">1:6 lean (internal)</option>
+      </select></div>
+    </div>
+    <div class="grid3" style="margin-top:10px">
+      <div class="ibox"><label>Thickness (inches)</label><input type="number" id="pt" value="0.75" step="0.125" oninput="pc()"></div>
+      <div class="ibox"><label>Dry volume factor</label><input type="number" id="pdf" value="1.30" step="0.01" oninput="pc()"></div>
+      <div class="ibox"><label>Wastage (%)</label><input type="number" id="pwst" value="5" min="0" oninput="pc()"></div>
+    </div>
+
+    <div class="div"></div>
+    <div class="sec-title">Results</div>
+    <div class="grid2">
+      <div class="rcard c-blue"><div class="rl">Wet mortar volume</div><div><span class="rv" id="pr-wet">31.25</span><span class="ru">cft</span></div><div class="rsub">Area × thickness/12</div></div>
+      <div class="rcard c-amber"><div class="rl">Dry mortar volume</div><div><span class="rv" id="pr-dry">40.6</span><span class="ru">cft</span></div><div class="rsub">wet × dry factor</div></div>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="rcard c-gray"><div class="rl">Cement bags</div><div><span class="rv" id="pr-cb">6.5</span><span class="ru">bags</span></div><div class="rsub" id="pr-cv">= 8.1 cft</div></div>
+      <div class="rcard c-green"><div class="rl">Sand</div><div><span class="rv" id="pr-sd">32.5</span><span class="ru">cft</span></div><div class="rsub" id="pr-sdw">+5% = 34.1 cft</div></div>
+    </div>
+
+    <div class="tot">
+      <div class="tg grid2">
+        <div><div class="tl">Cement + wastage</div><div><span class="tv" id="pt-cb">6.8</span><span class="tu">bags</span></div></div>
+        <div><div class="tl">Sand + wastage</div><div><span class="tv" id="pt-sd">34.1</span><span class="tu">cft</span></div></div>
+      </div>
+    </div>
+
+    <div class="div"></div>
+    <div class="sec-title">Step-by-step</div>
+    <div class="steps" id="psteps"></div>
+  </div>
+
+  <!-- ═══════════════ STEEL BBS PANEL ═══════════════ -->
+  <div class="panel" id="panel-steel">
+    <div class="sec-title">Bar entries</div>
+    <table id="bartable">
+      <thead><tr><th>Member</th><th>Dia(mm)</th><th>Nos</th><th>Length(ft)</th><th>Wt/m(kg)</th><th>Total(kg)</th><th></th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="addbtn" onclick="addRow()">+ Add bar entry</div>
+
+    <div class="tot">
+      <div class="tg grid3">
+        <div><div class="tl">Total bars</div><div><span class="tv" id="s-rows">3</span><span class="tu">entries</span></div></div>
+        <div><div class="tl">Total weight</div><div><span class="tv" id="s-kg">25.0</span><span class="tu">kg</span></div></div>
+        <div><div class="tl">In tons</div><div><span class="tv" id="s-ton">0.025</span><span class="tu">MT</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SUMMARY PANEL ═══════════════ -->
+  <div class="panel" id="panel-summary">
+    <div class="sec-title">Per-trade cement &amp; sand (live from each calculator)</div>
+    <div id="per-trade"></div>
+
+    <div class="div"></div>
+    <div class="sec-title">Combined material totals</div>
+    <div class="tot">
+      <div class="tg grid4">
+        <div><div class="tl">Total cement</div><div><span class="tv" id="tot-cement">0</span><span class="tu">bags</span></div></div>
+        <div><div class="tl">Total sand</div><div><span class="tv" id="tot-sand">0</span><span class="tu">cft</span></div></div>
+        <div><div class="tl">Total crush</div><div><span class="tv" id="tot-crush">0</span><span class="tu">cft</span></div></div>
+        <div><div class="tl">Total steel</div><div><span class="tv" id="tot-steel">0</span><span class="tu">kg</span></div></div>
+      </div>
+    </div>
+
+    <div class="div"></div>
+    <div class="sec-title">Cement cost estimator</div>
+    <div class="grid2">
+      <div class="ibox"><label>Price per cement bag (PKR)</label><input type="number" id="cem-price" value="1450" oninput="updateSummary()"></div>
+      <div class="rcard c-amber"><div class="rl">Estimated total cement cost</div><div><span class="rv" id="cem-cost">0</span><span class="ru">PKR</span></div></div>
+    </div>
+
+    <div class="note-box warn">This summary recalculates automatically whenever you change any value in the Brickwork, Concrete, Plaster or Steel tabs above. Switch tabs to update inputs, then return here.</div>
+  </div>
+
+  <div class="footer">
+    SUHAIB ENTERPRISES &nbsp;|&nbsp; Civil Works, Erections &amp; Fabrications of all kind of Pre-Engineered Steel Buildings<br>
+    House # 39 B-1, Johar Town, Lahore, Punjab, Pakistan &nbsp;|&nbsp; 0300 6797470<br>
+    <a href="mailto:sabirengineer71@gmail.com">sabirengineer71@gmail.com</a>
+  </div>
+
+</div>
+
+<script>
+function f(v,d=1){ if(!Number.isFinite(Number(v))) return "0"; return parseFloat(Number(v).toFixed(d)).toLocaleString(); }
+function shareCalculator(){
+  const data={title:'Sohain Enterprises Material Calculator',text:'Construction material calculators by Sohain Enterprises',url:location.href};
+  if(navigator.share){navigator.share(data).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>alert('Calculator link copied.'));}else{alert('Please copy the website link from your browser address bar.');}
+}
+function resetCalculator(){if(confirm('Reset all calculator inputs to their starting values?')) location.reload();}
+
+document.querySelectorAll('.tabbtn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab==='summary') updateSummary();
+  });
+});
+
+/* ───────────── BRICKWORK ───────────── */
+function bc(){
+  const vol=parseFloat(document.getElementById('bvol').value)||0;
+  const unit=parseFloat(document.getElementById('bunit').value)||1;
+  const rat=parseFloat(document.getElementById('brat').value)||6;
+  const bL=parseFloat(document.getElementById('bL').value)||9;
+  const bW=parseFloat(document.getElementById('bW').value)||4.5;
+  const bH=parseFloat(document.getElementById('bH').value)||3;
+  const bmf=parseFloat(document.getElementById('bmf').value)||1.30;
+  const wst=parseFloat(document.getElementById('bwst').value)||0;
+  const wf=1+wst/100;
+  const V=vol*unit;
+  const bv=(bL*bW*bH)/1728;
+  const nL=bL-0.375,nW=bW-0.375,nH=bH-0.375;
+  const nbv=(nL*nW*nH)/1728;
+  const nb=Math.round(V/bv);
+  const wm=V-(nb*nbv);
+  const dm=wm*bmf;
+  const T=1+rat;
+  const cv=(1/T)*dm;
+  const cb=cv/1.25;
+  const sv=(rat/T)*dm;
+  document.getElementById('br-bk').textContent=f(nb,0);
+  document.getElementById('br-bkw').textContent='+'+wst+'% = '+f(nb*wf,0);
+  document.getElementById('br-cb').textContent=f(cb);
+  document.getElementById('br-cv').textContent='= '+f(cv)+' cft';
+  document.getElementById('br-sd').textContent=f(sv);
+  document.getElementById('br-sdw').textContent='+'+wst+'% = '+f(sv*wf)+' cft';
+  document.getElementById('br-dm').textContent=f(dm);
+  document.getElementById('br-wm').textContent='wet = '+f(wm)+' cft';
+  document.getElementById('t-bk').textContent=f(nb*wf,0);
+  document.getElementById('t-cb').textContent=f(cb*wf);
+  document.getElementById('t-sd').textContent=f(sv*wf);
+  document.getElementById('bsteps').innerHTML=[
+    ['1',`Vol of 1 brick (with mortar) = ${bL}×${bW}×${bH} ÷ 1728 = <span class="sv">${f(bv,4)} cft</span>`],
+    ['2',`No. of bricks = ${f(V)} ÷ ${f(bv,4)} = <span class="sv">${f(nb,0)} nos</span>`],
+    ['3',`Wet mortar = ${f(V)} − (${f(nb,0)}×${f(nbv,4)}) = <span class="sv">${f(wm)} cft</span>`],
+    ['4',`Dry mortar = ${f(wm)} × ${bmf} = <span class="sv">${f(dm)} cft</span>`],
+    ['5',`Cement = (1/${T}) × ${f(dm)} ÷ 1.25 = <span class="sv">${f(cb)} bags</span>`],
+    ['6',`Sand = (${rat}/${T}) × ${f(dm)} = <span class="sv">${f(sv)} cft</span>`],
+  ].map(([n,t])=>`<div class="sr"><div class="sn">${n}</div><div class="st">${t}</div></div>`).join('');
+  if(document.getElementById('panel-summary').classList.contains('active')) updateSummary();
+}
+
+/* ───────────── CONCRETE ───────────── */
+function cc(){
+  const vol=parseFloat(document.getElementById('cv').value)||0;
+  const unit=parseFloat(document.getElementById('cu').value)||1;
+  const df=parseFloat(document.getElementById('cdf').value)||1.54;
+  const wst=parseFloat(document.getElementById('cwst').value)||0;
+  const mix=document.getElementById('cm').value.split(',').map(Number);
+  const [C,S,A]=mix; const T=C+S+A; const wf=1+wst/100;
+  const wet=vol*unit; const dry=wet*df;
+  const cVol=(C/T)*dry; const sVol=(S/T)*dry; const aVol=(A/T)*dry;
+  const bags=cVol/1.25; const water=bags*25;
+  document.getElementById('cr-cb').textContent=f(bags);
+  document.getElementById('cr-cv').textContent='= '+f(cVol)+' cft';
+  document.getElementById('cr-sd').textContent=f(sVol);
+  document.getElementById('cr-sdw').textContent='+'+wst+'% = '+f(sVol*wf);
+  document.getElementById('cr-cr').textContent=f(aVol);
+  document.getElementById('cr-crw').textContent='+'+wst+'% = '+f(aVol*wf);
+  document.getElementById('cr-wt').textContent=f(water,0);
+  document.getElementById('ct-wet').textContent=f(wet);
+  document.getElementById('ct-dry').textContent=f(dry);
+  document.getElementById('ct-cb').textContent=f(bags*wf);
+  document.getElementById('ct-cr').textContent=f(aVol*wf);
+  const bars=[
+    {l:'Cement ('+C+' part'+(C>1?'s':'')+')',pct:Math.round(C/T*100),c:'#888780'},
+    {l:'Sand ('+S+' parts)',pct:Math.round(S/T*100),c:'#BA7517'},
+    {l:'Crush ('+A+' parts)',pct:Math.round(A/T*100),c:'#639922'},
+  ];
+  document.getElementById('cbars').innerHTML=bars.map(b=>`
+    <div style="margin:6px 0">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#5F5E5A;margin-bottom:3px"><span>${b.l}</span><span style="color:#2C2C2A;font-weight:bold">${b.pct}%</span></div>
+      <div style="height:10px;border-radius:5px;background:#EEE;overflow:hidden"><div style="height:100%;border-radius:5px;width:${b.pct}%;background:${b.c}"></div></div>
+    </div>`).join('');
+  document.getElementById('csteps').innerHTML=[
+    ['1',`Wet volume = ${f(vol)} × ${unit===1?'1':'35.315'} = <span class="sv">${f(wet)} cft</span>`],
+    ['2',`Dry volume = ${f(wet)} × ${df} = <span class="sv">${f(dry)} cft</span>`],
+    ['3',`Total parts = ${C}+${S}+${A} = <span class="sv">${T}</span>`],
+    ['4',`Cement = (${C}/${T})×${f(dry)} = <span class="sv">${f(cVol)} cft → ${f(bags)} bags</span>`],
+    ['5',`Sand = (${S}/${T})×${f(dry)} = <span class="sv">${f(sVol)} cft</span>`],
+    ['6',`Crush = (${A}/${T})×${f(dry)} = <span class="sv">${f(aVol)} cft</span>`],
+    ['7',`Water = ${f(bags)} bags × 25 L = <span class="sv">${f(water,0)} litres</span>`],
+  ].map(([n,t])=>`<div class="sr"><div class="sn">${n}</div><div class="st">${t}</div></div>`).join('');
+  if(document.getElementById('panel-summary').classList.contains('active')) updateSummary();
+}
+
+/* ───────────── PLASTER ───────────── */
+function pc(){
+  const area=parseFloat(document.getElementById('pa').value)||0;
+  const unit=parseFloat(document.getElementById('pu').value)||1;
+  const rat=parseFloat(document.getElementById('pr').value)||4;
+  const th=parseFloat(document.getElementById('pt').value)||0.75;
+  const df=parseFloat(document.getElementById('pdf').value)||1.30;
+  const wst=parseFloat(document.getElementById('pwst').value)||0;
+  const wf=1+wst/100;
+  const areaFt=area*unit;
+  const wet=areaFt*(th/12);
+  const dry=wet*df;
+  const T=1+rat;
+  const cVol=(1/T)*dry;
+  const cBags=cVol/1.25;
+  const sVol=(rat/T)*dry;
+  document.getElementById('pr-wet').textContent=f(wet);
+  document.getElementById('pr-dry').textContent=f(dry);
+  document.getElementById('pr-cb').textContent=f(cBags);
+  document.getElementById('pr-cv').textContent='= '+f(cVol)+' cft';
+  document.getElementById('pr-sd').textContent=f(sVol);
+  document.getElementById('pr-sdw').textContent='+'+wst+'% = '+f(sVol*wf);
+  document.getElementById('pt-cb').textContent=f(cBags*wf);
+  document.getElementById('pt-sd').textContent=f(sVol*wf);
+  document.getElementById('psteps').innerHTML=[
+    ['1',`Wet volume = ${f(areaFt)} × (${th}/12) = <span class="sv">${f(wet)} cft</span>`],
+    ['2',`Dry volume = ${f(wet)} × ${df} = <span class="sv">${f(dry)} cft</span>`],
+    ['3',`Total parts = 1 + ${rat} = <span class="sv">${T}</span>`],
+    ['4',`Cement = (1/${T}) × ${f(dry)} ÷ 1.25 = <span class="sv">${f(cBags)} bags</span>`],
+    ['5',`Sand = (${rat}/${T}) × ${f(dry)} = <span class="sv">${f(sVol)} cft</span>`],
+  ].map(([n,t])=>`<div class="sr"><div class="sn">${n}</div><div class="st">${t}</div></div>`).join('');
+  if(document.getElementById('panel-summary').classList.contains('active')) updateSummary();
+}
+
+/* ───────────── STEEL BBS ───────────── */
+let rows=[
+  {m:'Column C1 main', d:16, n:4, l:13},
+  {m:'Column C1 ties',  d:10, n:25, l:4.5},
+  {m:'Beam B1 bottom',  d:16, n:3, l:18.5},
+];
+function st(){
+  const tb=document.getElementById('tbody');
+  tb.innerHTML=rows.map((r,i)=>{
+    const wpm=(r.d*r.d)/162;
+    const lm=r.l*0.3048;
+    const tot=wpm*lm*r.n;
+    return `<tr>
+      <td><input value="${r.m}" oninput="rows[${i}].m=this.value"></td>
+      <td><input type="number" value="${r.d}" oninput="rows[${i}].d=parseFloat(this.value)||0;st()"></td>
+      <td><input type="number" value="${r.n}" oninput="rows[${i}].n=parseFloat(this.value)||0;st()"></td>
+      <td><input type="number" value="${r.l}" step="0.1" oninput="rows[${i}].l=parseFloat(this.value)||0;st()"></td>
+      <td class="wt-cell">${f(wpm,3)}</td>
+      <td class="wt-cell">${f(tot,2)}</td>
+      <td><span class="delbtn" onclick="rows.splice(${i},1);st()">&times;</span></td>
+    </tr>`;
+  }).join('');
+  const totalKg=rows.reduce((s,r)=>{
+    const wpm=(r.d*r.d)/162;
+    const lm=r.l*0.3048;
+    return s+wpm*lm*r.n;
+  },0);
+  document.getElementById('s-rows').textContent=rows.length;
+  document.getElementById('s-kg').textContent=f(totalKg);
+  document.getElementById('s-ton').textContent=f(totalKg/1000,3);
+  if(document.getElementById('panel-summary').classList.contains('active')) updateSummary();
+}
+function addRow(){ rows.push({m:'New member',d:12,n:1,l:10}); st(); }
+
+/* ───────────── SUMMARY ───────────── */
+function calcBrickTotals(){
+  const vol=parseFloat(document.getElementById('bvol').value)||0;
+  const unit=parseFloat(document.getElementById('bunit').value)||1;
+  const rat=parseFloat(document.getElementById('brat').value)||6;
+  const bL=parseFloat(document.getElementById('bL').value)||9;
+  const bW=parseFloat(document.getElementById('bW').value)||4.5;
+  const bH=parseFloat(document.getElementById('bH').value)||3;
+  const bmf=parseFloat(document.getElementById('bmf').value)||1.30;
+  const wst=parseFloat(document.getElementById('bwst').value)||0;
+  const wf=1+wst/100;
+  const V=vol*unit;
+  const bv=(bL*bW*bH)/1728;
+  const nbv=((bL-0.375)*(bW-0.375)*(bH-0.375))/1728;
+  const nb=Math.round(V/bv);
+  const wm=V-(nb*nbv);
+  const dm=wm*bmf;
+  const T=1+rat;
+  const cb=((1/T)*dm)/1.25;
+  const sv=(rat/T)*dm;
+  return {cement:cb*wf, sand:sv*wf};
+}
+function calcConcreteTotals(){
+  const vol=parseFloat(document.getElementById('cv').value)||0;
+  const unit=parseFloat(document.getElementById('cu').value)||1;
+  const df=parseFloat(document.getElementById('cdf').value)||1.54;
+  const wst=parseFloat(document.getElementById('cwst').value)||0;
+  const mix=document.getElementById('cm').value.split(',').map(Number);
+  const [C,S,A]=mix; const T=C+S+A; const wf=1+wst/100;
+  const wet=vol*unit; const dry=wet*df;
+  const cVol=(C/T)*dry; const sVol=(S/T)*dry; const aVol=(A/T)*dry;
+  const bags=cVol/1.25;
+  return {cement:bags*wf, sand:sVol*wf, crush:aVol*wf};
+}
+function calcPlasterTotals(){
+  const area=parseFloat(document.getElementById('pa').value)||0;
+  const unit=parseFloat(document.getElementById('pu').value)||1;
+  const rat=parseFloat(document.getElementById('pr').value)||4;
+  const th=parseFloat(document.getElementById('pt').value)||0.75;
+  const df=parseFloat(document.getElementById('pdf').value)||1.30;
+  const wst=parseFloat(document.getElementById('pwst').value)||0;
+  const wf=1+wst/100;
+  const areaFt=area*unit;
+  const wet=areaFt*(th/12);
+  const dry=wet*df;
+  const T=1+rat;
+  const cBags=((1/T)*dry)/1.25;
+  const sVol=(rat/T)*dry;
+  return {cement:cBags*wf, sand:sVol*wf};
+}
+function calcSteelTotals(){
+  const totalKg=rows.reduce((s,r)=>{
+    const wpm=(r.d*r.d)/162;
+    const lm=r.l*0.3048;
+    return s+wpm*lm*r.n;
+  },0);
+  return totalKg;
+}
+function updateSummary(){
+  const b=calcBrickTotals();
+  const c=calcConcreteTotals();
+  const p=calcPlasterTotals();
+  const steelKg=calcSteelTotals();
+
+  document.getElementById('per-trade').innerHTML=[
+    {n:'Brickwork',c:b.cement,s:b.sand,col:'#D85A30'},
+    {n:'Concrete',c:c.cement,s:c.sand,col:'#185FA5'},
+    {n:'Plaster',c:p.cement,s:p.sand,col:'#BA7517'},
+  ].map(t=>`<div class="trade">
+    <div class="trade-head"><span class="dot" style="background:${t.col}"></span>${t.n}</div>
+    <div class="trade-row">Cement: <strong>${f(t.c)}</strong> bags</div>
+    <div class="trade-row">Sand: <strong>${f(t.s)}</strong> cft</div>
+  </div>`).join('');
+
+  const totCement=b.cement+c.cement+p.cement;
+  const totSand=b.sand+c.sand+p.sand;
+
+  document.getElementById('tot-cement').textContent=f(totCement);
+  document.getElementById('tot-sand').textContent=f(totSand);
+  document.getElementById('tot-crush').textContent=f(c.crush);
+  document.getElementById('tot-steel').textContent=f(steelKg);
+
+  const price=parseFloat(document.getElementById('cem-price').value)||0;
+  document.getElementById('cem-cost').textContent=f(totCement*price,0);
+}
+
+bc(); cc(); pc(); st(); updateSummary();
+</script>
+</body>
+</html>
